@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <nav class="nav">
+        <div class="nav-links">
+            <a href="../html/machine.html">Machines</a>
+            <a href="../html/book.html">Book</a>
+            <a href="../html/my_bookings.html">My Bookings</a>
+            <a href="../html/report.html">Report a Problem</a>
+            <!-- Added admin link -->
+            <a href="../html/admin.html" class="active">Admin</a>
+        </div>
+        <div class="nav-right">
+            <a href="../html/login.html"
+               class="btn btn-secondary btn-small"
+               onclick="localStorage.removeItem('userId')">
+                Log Out
+            </a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <h1>Admin</h1>
+
+        <h2>Machine Reports</h2>
+
+        <div id="reports">
+            <p>Loading reports...</p>
+        </div>
+
+        <h2 style="margin-top:28px;">Manage Machine Status</h2>
+
+        <div class="card">
+            <label for="machine">Select Machine:</label>
+            <select id="machine">
+                <option value="">Choose a machine</option>
+            </select>
+
+            <label for="status">Select Status:</label>
+            <select id="status">
+                <option value="available">Available</option>
+                <option value="maintenance">Maintenance</option>
+            </select>
+
+            <button class="btn btn-primary" onclick="updateMachineStatus()">
+                Update Status
+            </button>
+
+            <p id="message"></p>
+        </div>
+
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/admin.js"></script>
+
+</body>
+</html>

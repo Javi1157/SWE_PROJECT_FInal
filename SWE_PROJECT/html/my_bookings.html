@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Bookings</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-links">
+      <a href="../html/machine.html">Machines</a>
+      <a href="../html/book.html">Book</a>
+      <a href="../html/my_bookings.html" class="active">My Bookings</a>
+      <a href="../html/report.html">Report a Problem</a>
+    </div>
+    <div class="nav-right">
+      <a href="#notifications" class="btn btn-secondary btn-small notif-btn">
+        Notifications <span class="notif-count" id="notifCount">0</span>
+      </a>
+
+      <!-- Updated logout link to clear the logged-in user -->
+      <a href="login.html"
+         class="btn btn-secondary btn-small"
+         onclick="localStorage.removeItem('userId')">
+         Log Out
+      </a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1>My Bookings</h1>
+
+    <div class="card" id="notifications">
+      <h2>Notifications</h2>
+
+      <div id="notificationList">
+        <p>Loading notifications...</p>
+      </div>
+
+      <!-- Added clear notifications button -->
+      <button type="button" class="btn btn-secondary" id="clearNotifications">
+        Clear Notifications
+      </button>
+    </div>
+
+    <div class="card">
+      <h2 id="activeCount">Active Bookings</h2>
+      <table>
+        <tr>
+          <th>Machine</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+        <tbody id="activeBookings"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Past Bookings</h2>
+      <table>
+        <tr>
+          <th>Machine</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Status</th>
+        </tr>
+        <tbody id="pastBookings"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Check whether the user is logged in -->
+  <script src="../js/auth.js"></script>
+
+  <script src="../js/my_bookings.js"></script>
+  <script src="../js/notifications.js"></script>
+</body>
+</html>

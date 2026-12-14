@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report a Problem</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-links">
+      <a href="../html/machine.html">Machines</a>
+      <a href="../html/book.html">Book</a>
+      <a href="../html/my_bookings.html">My Bookings</a>
+      <a href="../html/report.html" class="active">Report a Problem</a>
+    </div>
+    <div class="nav-right">
+      <a href="../html/my_bookings.html#notifications" class="btn btn-secondary btn-small notif-btn">
+        Notifications <span class="notif-count" id="notifCount">0</span>
+      </a>
+
+      <!-- Updated logout link to clear the logged-in user -->
+      <a href="../html/login.html"
+         class="btn btn-secondary btn-small"
+         onclick="localStorage.removeItem('userId')">
+         Log Out
+      </a>
+    </div>
+  </nav>
+ 
+  <div class="container">
+    <h1>Report a Machine Out of Order</h1>
+ 
+    <form class="card" id="reportForm">
+      <label for="machine">Machine</label>
+      <select id="machine">
+        <option value="">Loading machines...</option>
+      </select>
+ 
+      <label>Problem</label>
+      <div class="options">
+        <!-- Added values to each issue option -->
+        <input type="radio" name="issue" id="i1" value="Won't start" checked>
+        <label for="i1">Won't start</label>
+        <input type="radio" name="issue" id="i2" value="Leaking">
+        <label for="i2">Leaking</label>
+        <input type="radio" name="issue" id="i3" value="Not heating">
+        <label for="i3">Not heating</label>
+        <input type="radio" name="issue" id="i4" value="Other">
+        <label for="i4">Other</label>
+      </div>
+ 
+      <label for="details">Details (optional)</label>
+      <textarea id="details" placeholder="Describe the problem"></textarea>
+ 
+      <div class="info" style="margin-top:16px;">
+        Reports are sent to an admin, who will mark the machine as under maintenance.
+      </div>
+
+      <!-- Shows the result of submitting a report -->
+      <p id="message"></p>
+ 
+      <div class="button-row">
+        <button type="submit" class="btn btn-warning">Submit Report</button>
+        <a href="../html/machine.html" class="btn btn-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+
+  <!-- Check whether the user is logged in -->
+  <script src="../js/auth.js"></script>
+
+  <script src="../js/report.js"></script>
+  <script src="../js/notifications.js"></script>
+</body>
+</html>

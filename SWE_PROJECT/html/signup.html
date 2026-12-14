@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="auth-box card">
+    <h1>Create Account</h1>
+    <form id="signupForm"> 
+      <label for="name">Name</label>
+      <input type="text" id="name" placeholder="Full name">
+ 
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="you@example.com">
+ 
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Password">
+ 
+      <label for="confirm">Confirm Password</label>
+      <input type="password" id="confirm" placeholder="Confirm password">
+ 
+      <div class="button-row">
+        <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+      </div>
+    </form>
+    <p id="message"></p>
+    <p>Already have an account? <a href="../html/login.html">Log in</a></p>
+  </div>
+
+  <script src="../js/signup.js"></script> 
+</body>
+</html>
+
+<!--.\mvnw.cmd spring-boot:run
+UPDATE bookings
+SET end_time = NOW() - INTERVAL 1 MINUTE
+WHERE status = 'active';-->

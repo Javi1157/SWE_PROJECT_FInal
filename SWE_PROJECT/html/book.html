@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Machine</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-links">
+      <a href="../html/machine.html">Machines</a>
+      <a href="../html/book.html" class="active">Book</a>
+      <a href="../html/my_bookings.html">My Bookings</a>
+      <a href="../html/report.html">Report a Problem</a>
+    </div>
+    <div class="nav-right">
+      <!-- Fixed notification link and added dynamic count ID -->
+      <a href="../html/my_bookings.html#notifications" class="btn btn-secondary btn-small notif-btn">
+        Notifications <span class="notif-count" id="notifCount">0</span>
+      </a>
+
+      <!-- Updated logout link to clear the logged-in user -->
+      <a href="../html/login.html"
+         class="btn btn-secondary btn-small"
+         onclick="localStorage.removeItem('userId')">
+         Log Out
+      </a>
+    </div>
+  </nav>
+ 
+  <div class="container">
+    <h1>Book a Machine</h1>
+ 
+    <form id="bookingForm">
+      <div class="card">
+        <h2>1. What do you want to book?</h2>
+        <div class="options">
+          <input type="radio" name="kind" id="k-washer" checked>
+          <label for="k-washer">Washer only</label>
+          <input type="radio" name="kind" id="k-dryer">
+          <label for="k-dryer">Dryer only</label>
+          <input type="radio" name="kind" id="k-both">
+          <label for="k-both">Washer + Dryer</label>
+        </div>
+      </div>
+ 
+      <!-- pick machines -->
+      <div class="card">
+        <h2>2. Choose an available machine</h2>
+        <label for="washer">Washer</label>
+        <select id="washer">
+          <option value="">Loading washers...</option>
+        </select>
+ 
+        <label for="dryer">Dryer</label>
+        <select id="dryer">
+          <option value="">Loading dryers...</option>
+        </select>
+        <div class="hint">Only open machines are listed.</div>
+      </div>
+ 
+      <!-- time -->
+      <div class="card">
+        <h2>3. Choose a time</h2>
+ 
+        <label for="start">Start time</label>
+        <input type="datetime-local" id="start">
+        <div class="hint">You can book up to 24 hours in advance.</div>
+ 
+        <label>Length</label>
+        <div class="options">
+          <input type="radio" name="length" id="t30" value="30">
+          <label for="t30">30 min</label>
+          <input type="radio" name="length" id="t45" value="45" checked>
+          <label for="t45">45 min</label>
+          <input type="radio" name="length" id="t60" value="60">
+          <label for="t60">60 min</label>
+          <input type="radio" name="length" id="t90" value="90">
+          <label for="t90">90 min</label>
+          <input type="radio" name="length" id="tcustom" value="custom">
+          <label for="tcustom">Custom</label>
+        </div>
+ 
+        <label for="custom-end">Custom end time</label>
+        <input type="time" id="custom-end">
+        <div class="hint">Maximum booking length is 90 minutes.</div>
+      </div>
+ 
+      <div class="info" id="bookingLimit">
+        Checking your bookings...
+      </div>
+      <p id="message"></p>
+
+      <div class="button-row">
+        <button type="submit" class="btn btn-primary">Done</button>
+        <a href="../html/machine.html" class="btn btn-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+
+  <!-- Check whether the user is logged in -->
+  <script src="../js/auth.js"></script>
+
+  <script src="../js/book.js"></script>
+  <script src="../js/notifications.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Machines</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-links">
+      <a href="../html/machine.html" class="active">Machines</a>
+      <a href="../html/book.html">Book</a>
+      <a href="../html/my_bookings.html">My Bookings</a>
+      <a href="../html/report.html">Report a Problem</a>
+    </div>
+
+    <div class="nav-right">
+      <!-- Notification count -->
+      <a href="../html/my_bookings.html#notifications" class="btn btn-secondary btn-small notif-btn">
+        Notifications <span class="notif-count" id="notifCount">0</span>
+      </a>
+
+      <!-- Log out -->
+      <a href="../html/login.html"
+         class="btn btn-secondary btn-small"
+         onclick="localStorage.removeItem('userId')">
+         Log Out
+      </a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1>Machines</h1>
+
+    <!-- Machine filter buttons -->
+    <div class="tabs">
+      <button class="tab active" onclick="filterMachines('all', this)">All Machines</button>
+      <button class="tab" onclick="filterMachines('available', this)">Available Only</button>
+      <button class="tab" onclick="filterMachines('washer', this)">Washers</button>
+      <button class="tab" onclick="filterMachines('dryer', this)">Dryers</button>
+    </div>
+
+    <h2>Washers</h2>
+    <div class="machine-grid" id="washerGrid">
+      <p>Loading washers...</p>
+    </div>
+
+    <h2 style="margin-top:28px;">Dryers</h2>
+    <div class="machine-grid" id="dryerGrid">
+      <p>Loading dryers...</p>
+    </div>
+  </div>
+
+  <!-- Check whether the user is logged in -->
+  <script src="../js/auth.js"></script>
+
+  <!-- Load machines and filter functionality -->
+  <script src="../js/machines.js?v=3"></script>
+
+  <!-- Load notification count -->
+  <script src="../js/notifications.js"></script>
+
+</body>
+</html>
